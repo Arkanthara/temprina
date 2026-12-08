@@ -22,7 +22,7 @@ Les tests HTML et navigateur lisent `dist/` : exécuter le build après un chang
 
 ## Ce que les tests garantissent
 
-Les attentes utilisent les contenus réels et les pages générées. Il n’est pas nécessaire de modifier les tests pour changer un titre, le nombre de livres ou la navigation. Les livres de démonstration ne sont plus nécessaires aux scénarios navigateur.
+Les attentes utilisent les contenus réels et les pages générées. Les contrôles HTML vérifient aussi le nom et les données structurées du site, le titre et la description de l’accueil, ainsi que l’existence de la favicon configurée. Il n’est pas nécessaire de modifier les tests pour changer un titre, le nombre de livres ou la navigation. Les livres de démonstration ne sont plus nécessaires aux scénarios navigateur.
 
 Le test d’édition travaille dans une copie temporaire sans `.env`. Il modifie tous les corps Markdown, vérifie notamment le gras et l’italique, ajoute un livre et deux articles, supprime des contenus et masque un brouillon. Il vérifie les réglages communs, le portrait, les deux histoires sous une couverture, les articles avec ou sans durée de lecture (liste et fiche, sans séparateur superflu) et l’affichage littéral des chaînes YAML contenant des caractères HTML. Il effectue trois builds, dont un volontairement invalide ; les variantes invalides des schémas sont testées directement, sans reconstruire le site à chaque fois. Les fichiers et le build de travail restent intacts.
 

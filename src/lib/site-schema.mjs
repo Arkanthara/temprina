@@ -63,7 +63,14 @@ export const siteSchema = z.object({
   }),
   images: z.object({
     logo: z.object({ src: publicImage, width: z.number().int().positive(), height: z.number().int().positive(), type: text }),
+    favicon: publicImage,
     social: publicImage,
+  }),
+  seo: z.object({
+    siteName: text,
+    alternateSiteName: text,
+    homeTitle: text,
+    homeDescription: text.max(300),
   }),
   headerSubtitle: text,
   footerTagline: text,

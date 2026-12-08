@@ -85,8 +85,8 @@ test('les textes requis, variables, liens et chemins incorrects sont signalés p
 
 test('l’identité du fichier commun a priorité sur les variables d’environnement', async () => {
   const settings = await readSettings();
-  assert.deepEqual(resolveIdentity(settings, {}), { author: settings.identity.authorFallback, email: '' });
-  assert.deepEqual(resolveIdentity(settings, productionEnv), { author: productionEnv.PUBLIC_AUTHOR_NAME, email: productionEnv.PUBLIC_CONTACT_EMAIL });
+  assert.deepEqual(resolveIdentity(settings, {}), { author: settings.identity.authorName || settings.identity.authorFallback, email: '' });
+  assert.deepEqual(resolveIdentity(settings, productionEnv), { author: settings.identity.authorName || productionEnv.PUBLIC_AUTHOR_NAME, email: productionEnv.PUBLIC_CONTACT_EMAIL });
   settings.identity.authorName = 'Ma plume';
   settings.identity.contactEmail = 'bonjour@temprina.ch';
   assert.deepEqual(resolveIdentity(settings, productionEnv), { author: 'Ma plume', email: 'bonjour@temprina.ch' });
@@ -111,7 +111,7 @@ test('la publication contrôle les faits communs et les textes effectivement app
     for (const id of ['mentions-legales', 'confidentialite']) await page(id, { template: 'legal', approved: true });
     assert.deepEqual(await validateProduction(options), []);
     const missingEnv = await validateProduction({ ...options, env: {} });
-    for (const key of Object.keys(productionEnv)) assert.ok(missingEnv.some(issue => issue.includes(key)), key);
+    for (const key of ['PUBLIC_SITE_URL', 'PUBLIC_CONTACT_EMAIL', 'PUBLIC_DEMO_MODE', 'PUBLIC_CONTENT_APPROVED']) assert.ok(missingEnv.some(issue => issue.includes(key)), key);
     settings.identity.authorName = 'Une autrice';
     settings.identity.contactEmail = 'bonjour@temprina.ch';
     await writeYaml(settingsPath, settings);

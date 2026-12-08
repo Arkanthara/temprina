@@ -23,7 +23,7 @@ const exists = async path => { try { return (await stat(path)).isFile(); } catch
 const text = ($, selector) => $(selector).toArray().map(el => $(el).text());
 
 // Les attentes proviennent des contenus : changer un titre ou ajouter un livre ne casse pas les tests.
-test('chaque page conserve sa structure, ses métadonnées et les réglages communs', () => {
+test('chaque page conserve sa structure, ses métadonnées et les réglages communs', async () => {
   assert.ok(pages.size >= 8);
   const titles = new Set();
   for (const [path, $] of pages) {
@@ -42,7 +42,9 @@ test('chaque page conserve sa structure, ses métadonnées et les réglages comm
     assert.equal($('.site-header .brand small').text(), settings.headerSubtitle, path);
     assert.equal($('nav a[href="/auteur/"]').text(), settings.navigation.author, path);
     for (const selector of ['.site-header .brand img', '.site-footer .brand img']) assert.equal($(selector).attr('src'), settings.images.logo.src, path);
-    assert.equal($('link[rel="icon"]').attr('href'), settings.images.logo.src, path);
+    assert.equal($('link[rel="icon"]').attr('href'), settings.images.favicon, path);
+    assert.ok(await exists(join(root, settings.images.favicon.slice(1))), `Favicon absente : ${path}`);
+    assert.equal($('meta[property="og:site_name"]').attr('content'), settings.seo.siteName, path);
     assert.equal($('.developer-credit').length, Number(settings.legal.developer.showInFooter && Boolean(settings.legal.developer.name)), path);
   }
   assert.equal(home('.ornament img').attr('src'), settings.images.logo.src);
@@ -76,8 +78,18 @@ test('les huit pages affichent leurs textes éditables et leurs titres de partag
     const data = pageFields.parse(source);
     const path = id === 'index' ? 'index.html' : id === '404' ? '404.html' : `${id}/index.html`;
     const $ = pages.get(path);
-    assert.ok($('title').text().startsWith(data.title + ' — '), id);
-    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) assert.equal($(selector).attr('content'), data.description, id);
+    if (id === 'index') {
+      assert.equal($('title').text(), settings.seo.homeTitle);
+      assert.equal($('meta[name="description"]').attr('content'), settings.seo.homeDescription);
+      assert.equal($('meta[property="og:description"]').attr('content'), settings.seo.homeDescription);
+      assert.equal($('meta[property="og:title"]').attr('content'), settings.seo.homeTitle);
+      const website = [...$('script[type="application/ld+json"]').toArray()].map(script => JSON.parse($(script).text())).find(schema => schema['@type'] === 'WebSite');
+      assert.ok(website, 'Données structurées WebSite manquantes sur l’accueil');
+      assert.equal(website.name, settings.seo.siteName);
+      assert.equal(website.alternateName, settings.seo.alternateSiteName);
+      assert.equal(website.url, $('link[rel="canonical"]').attr('href'));
+    } else assert.ok($('title').text().startsWith(data.title + ' — '), id);
+    if (id !== 'index') for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) assert.equal($(selector).attr('content'), data.description, id);
     const heading = data.template === 'home' ? data.hero.heading : data.heading;
     const rendered = $('h1').clone();
     rendered.find('br').replaceWith(' ');

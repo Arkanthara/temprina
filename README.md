@@ -12,9 +12,10 @@ L’auteur travaille dans **`src/content/`**. Aucun fichier Astro n’est néces
 | Ajouter, modifier ou retirer un livre | `src/content/books/` |
 | Ajouter, modifier ou retirer un article | `src/content/blog/` |
 | Changer le nom, l’e-mail, les menus, le pied de page ou les libellés | `src/content/site.yaml` |
+| Modifier le nom du site, le titre ou la description proposés à Google | Rubrique `seo` du même fichier |
 | Compléter les informations légales et les crédits | Rubrique `legal` du même fichier |
 | Ajouter une couverture ou une photo | `src/assets/` |
-| Remplacer le logo ou l’image de partage | `public/images/` et rubrique `images` de `site.yaml` |
+| Remplacer le logo, la favicon ou l’image de partage | `public/images/` et rubrique `images` de `site.yaml` |
 
 Commencer par le [guide d’édition](docs/CONTENUS.md), puis le [guide Markdown](docs/MARKDOWN.md). Des [modèles prêts à copier](docs/modeles/) permettent d’ajouter un livre ou un article.
 

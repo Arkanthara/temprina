@@ -41,6 +41,10 @@ test('l’auteur peut éditer chaque page, ajouter, masquer et supprimer ses con
     settings.books.coverAlt = 'Illustration de {title}';
     settings.share.shareLabel = 'Partager cette lecture';
     settings.share.shareError = 'Veuillez réessayer le partage.';
+    settings.seo.siteName = 'Autrice de test';
+    settings.seo.alternateSiteName = 'Plume de test';
+    settings.seo.homeTitle = 'Accueil édité pour Google';
+    settings.seo.homeDescription = 'Une description éditée pour Google.';
     settings.images.logo.src = `/images/autre-logo${extname(logoSource)}`;
     settings.images.social = `/images/autre-partage${extname(socialSource)}`;
     settings.legal.publisher.name = 'Éditrice <fiction>';
@@ -85,7 +89,7 @@ test('l’auteur peut éditer chaque page, ajouter, masquer et supprimer ses con
 
     for (const [id, page] of edited) {
       const $ = await html(id === 'index' ? 'index.html' : id === '404' ? '404.html' : `${id}/index.html`);
-      assert.ok($('title').text().startsWith(page.data.title + ' — '), id);
+      assert.equal($('title').text(), id === 'index' ? settings.seo.homeTitle : `${page.data.title} — ${settings.identity.authorName}`);
       assert.ok($('main strong').toArray().some(el => $(el).text() === 'gras'), `Le corps Markdown doit apparaître sur ${id}`);
       assert.ok($('main em').toArray().some(el => $(el).text() === 'italique'), id);
       assert.equal($('main blockquote').length, 1, id);
@@ -93,10 +97,14 @@ test('l’auteur peut éditer chaque page, ajouter, masquer et supprimer ses con
       assert.equal($('.site-footer .brand small em').length, 0, id);
       assert.equal($('.footer-message').text(), settings.footerMessage, id);
       assert.equal($('nav a[href="/auteur/"]').text(), settings.navigation.author, id);
-      assert.equal($('link[rel="icon"]').attr('href'), settings.images.logo.src, id);
+      assert.equal($('link[rel="icon"]').attr('href'), settings.images.favicon, id);
       assert.equal($('.developer-credit a').text(), settings.legal.developer.name, id);
       assert.equal($('.developer-credit a').attr('href'), settings.legal.developer.url, id);
-      assert.equal($('meta[property="og:site_name"]').attr('content'), settings.identity.authorName, id);
+      assert.equal($('meta[property="og:site_name"]').attr('content'), settings.seo.siteName, id);
+      if (id === 'index') {
+        assert.equal($('meta[name="description"]').attr('content'), settings.seo.homeDescription);
+        assert.equal(JSON.parse($('script[type="application/ld+json"]').toArray().map(el => $(el).text()).find(text => JSON.parse(text)['@type'] === 'WebSite')).name, settings.seo.siteName);
+      }
     }
     const home = await html('index.html');
     assert.equal(home('h1 em').text(), '<lumière>');

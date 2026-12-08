@@ -7,7 +7,7 @@ import Layout from '../layouts/Layout.astro';
 import BookCard from '../components/BookCard.astro';
 import Logo from '../components/Logo.astro';
 import EditorialHeading from '../components/EditorialHeading.astro';
-import { formatDate } from '../lib/site';
+import { formatDate, settings } from '../lib/site';
 import { getPage } from '../lib/pages';
 const page = await getPage('index', 'home');
 const { Content } = await render(page);
@@ -15,7 +15,7 @@ const { hero, books: library, author, journal, contact } = page.data;
 const books = await getBooks({ featuredFirst: true, limit: 3 });
 const posts = await getPosts(2);
 ---
-<Layout title={page.data.title} description={page.data.description}>
+<Layout title={settings.seo.homeTitle} description={settings.seo.homeDescription}>
   <section class="hero" aria-labelledby="hero-title">
     <Image src={hero.image} alt="" widths={[640, 1024, 1536]} sizes="100vw" width={1536} height={1024} format="webp" loading="eager" fetchpriority="high" class="hero-image" />
     <div class="hero-content">

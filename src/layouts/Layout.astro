@@ -14,24 +14,27 @@ const { footerTagline, navigation, images } = settings;
 interface Props { title: string; description?: string; image?: string; type?: 'website' | 'article' | 'book'; schema?: Record<string, unknown>; noindex?: boolean }
 const { title, description = site.description, image = images.social, type = 'website', schema, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === '/';
+const pageTitle = isHome ? settings.seo.homeTitle : `${title} — ${site.author}`;
 const nav = [{ href: '/', label: navigation.home }, { href: '/catalogue/', label: navigation.catalogue }, { href: '/auteur/', label: navigation.author }, { href: '/blog/', label: navigation.blog }];
 const active = (href: string) => href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href) || (href === '/catalogue/' && Astro.url.pathname.startsWith('/livres/'));
 const authorSchema = { '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/auteur/#auteur', Astro.site).href, name: site.author, url: new URL('/auteur/', Astro.site).href, jobTitle: settings.identity.jobTitle };
+const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, url: new URL('/', Astro.site).href, name: settings.seo.siteName, alternateName: settings.seo.alternateSiteName };
 ---
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — {site.author}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#101f1d" />
     {(site.demo || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={images.logo.src} type={images.logo.type} />
+    <link rel="icon" href={images.favicon} type="image/png" sizes="64x64" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content={site.author} />
-    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={settings.seo.siteName} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
@@ -42,6 +45,7 @@ const authorSchema = { '@context': 'https://schema.org', '@type': 'Person', '@id
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
     <script type="application/ld+json" set:html={JSON.stringify(schema || authorSchema).replace(/</g, '\\u003c')} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip-link" href="#contenu">{settings.skipContent}</a>

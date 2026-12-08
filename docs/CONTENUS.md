@@ -36,7 +36,8 @@ Pour modifier un bouton, changer son champ `linkLabel`, `primaryLabel` ou `secon
 | Rubrique | Ce qu’elle contient |
 | --- | --- |
 | `identity` | `authorName`, `authorFallback`, `contactEmail`, description générale, métier |
-| `images` | Logo utilisé aussi comme favicon, dimensions/type du logo et image de partage |
+| `seo` | Nom et nom secondaire du site pour Google, titre et description de l’accueil |
+| `images` | Logo du site, favicon Google, dimensions/type du logo et image de partage |
 | `headerSubtitle` | Phrase sous le nom dans l’en-tête |
 | `footerTagline`, `footerMessage`, `footerCredit` | Les trois textes du pied de page |
 | `navigation`, `skipContent` | Menus, liens du pied de page et libellés accessibles |
@@ -58,6 +59,18 @@ identity:
   description: "Des romans à découvrir."
   jobTitle: "Autrice de romans"
 ```
+
+Les réglages de référencement de la page d’accueil sont dans le même fichier :
+
+```yaml
+seo:
+  siteName: "Christine Donnet, autrice"
+  alternateSiteName: "Christine Donnet"
+  homeTitle: "Christine Donnet, Valaisanne à la plume d'aigle"
+  homeDescription: "Parcourez les romans lumineux de Christine Donnet, découvrez leurs histoires et son blog, puis contactez l’autrice pour vous procurer un livre."
+```
+
+`siteName` est le nom proposé à Google comme nom du site ; `alternateSiteName` est une variante possible. Google garde le choix final. `homeTitle` et `homeDescription` règlent le titre et la description de la page d’accueil dans les résultats et les aperçus de partage. Les titres et descriptions des autres pages restent dans leurs propres fichiers Markdown.
 
 Modifier le bloc existant ; ne pas remplacer tout le fichier par cet extrait. Si le nom ou l’e-mail sont vides, les anciennes variables `PUBLIC_AUTHOR_NAME` et `PUBLIC_CONTACT_EMAIL` restent utilisées. Sans e-mail, la page Contact affiche son message d’indisponibilité. Avec un e-mail, le formulaire prépare un message dans la messagerie du visiteur ; sans JavaScript, le lien e-mail reste disponible.
 
@@ -98,7 +111,7 @@ portrait:
 
 `image: ""` affiche le médaillon provisoire ; `enabled: false` masque tout l’encadré. `position` accepte `top`, `center` ou `bottom` pour le cadrage. `caption: ""` retire la légende. Le portrait est automatiquement recadré et optimisé.
 
-Le grand visuel de l’accueil se règle dans `index.md`, champ `hero.image`. Pour le logo et l’image de partage, déposer les fichiers dans `public/images/`, puis renseigner leurs chemins `/images/nom.ext` dans `site.yaml`. Adapter les dimensions et le type si le logo change. Conserver les noms de fichiers permet aussi de remplacer une image sans modifier les réglages.
+Le grand visuel de l’accueil se règle dans `index.md`, champ `hero.image`. Pour le logo, la favicon et l’image de partage, déposer les fichiers dans `public/images/`, puis renseigner leurs chemins `/images/nom.ext` dans `site.yaml`. La favicon se règle séparément de l’image du logo (`images.favicon`) : elle doit être carrée, lisible en petit et rester accessible sous la même adresse. Conserver les noms de fichiers permet aussi de remplacer une image sans modifier les réglages.
 
 ## Ajouter un livre
 

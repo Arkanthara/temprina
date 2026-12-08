@@ -1,19 +1,27 @@
 # Réglages et textes communs à toutes les pages. Guide : docs/CONTENUS.md
 # Laisser authorName/contactEmail vides pour conserver les variables PUBLIC_* existantes.
 identity:
-  authorName: ""
+  authorName: "Christine Donnet"
   authorFallback: "Nom de l’auteur à venir"
   contactEmail: ""
-  description: "Des romans lumineux, des amitiés généreuses et des histoires pour retrouver espoir et courage. Découvrez l’univers de l’autrice."
-  jobTitle: "Auteur de romans"
+  description: "Des romans lumineux, des amitiés généreuses et des histoires pour retrouver espoir et courage. Découvrez l’univers de l’auteur."
+  jobTitle: "auteur de romans"
 
-# Fichiers à déposer dans public/images/. Le logo sert aussi de favicon.
+# Réglages d’apparence dans Google. Le nom du site doit rester cohérent avec l’accueil.
+seo:
+  siteName: "Christine Donnet, auteur"
+  alternateSiteName: "Christine Donnet"
+  homeTitle: "Christine Donnet, Valaisanne à la plume d'aigle"
+  homeDescription: "Parcourez les romans lumineux de Christine Donnet, découvrez leurs histoires et son blog, puis contactez l’auteur pour vous procurer un livre."
+
+# Fichiers à déposer dans public/images/.
 images:
   logo:
     src: /images/logo.png
     width: 1254
     height: 1254
     type: image/png
+  favicon: /images/favicon.png
   social: /images/social.jpg
 
 headerSubtitle: "ROMANS & IMAGINAIRES"
@@ -85,7 +93,7 @@ legal:
 
   publisher:
     name: ""                     # Identité de l’éditeur, distincte du pseudonyme d’auteur si nécessaire.
-    status: "Autrice à son compte" # Indiqué par le propriétaire du site.
+    status: "auteur à son compte" # Indiqué par le propriétaire du site.
     address: ""                  # Adresse publique de correspondance appropriée.
     country: ""                  # Pays d’établissement, pour vérifier le cadre applicable.
     email: ""                    # Vide : reprend l’e-mail du site.
